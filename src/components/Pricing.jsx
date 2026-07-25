@@ -110,8 +110,8 @@ function PricingCard({ plan, index }) {
 
         <h3 className="pricing-tier">{plan.tier}</h3>
 
-        <div className="pricing-price" aria-label={`Price: $${plan.price} ${plan.period}`}>
-          <span className="pricing-currency">$</span>
+        <div className="pricing-price" aria-label={`Price: ₹${plan.price} ${plan.period}`}>
+          <span className="pricing-currency">₹</span>
           <span className="pricing-amount">{plan.price}</span>
         </div>
         <div className="pricing-period">{plan.period}</div>

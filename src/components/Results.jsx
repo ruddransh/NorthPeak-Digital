@@ -38,16 +38,15 @@ function CounterStat({ stat, startCounting }) {
     : `${count}${stat.suffix}`;
 
   return (
-    <div className="result-item" role="listitem">
+    <li className="result-item">
       <span
         className="result-number"
         aria-label={`${displayValue} ${stat.label}`}
-        aria-live="polite"
       >
         {displayValue}
       </span>
       <p className="result-label">{stat.label}</p>
-    </div>
+    </li>
   );
 }
 
@@ -84,11 +83,11 @@ export default function Results() {
         </div>
 
         {/* Stats grid with intersection observer trigger */}
-        <div
+        <ul
           ref={ref}
           className="results-grid"
-          role="list"
           aria-label="Key performance statistics"
+          style={{ listStyle: 'none', padding: 0, margin: 0 }}
         >
           {STATS.map((stat) => (
             <CounterStat
@@ -97,7 +96,7 @@ export default function Results() {
               startCounting={isVisible}
             />
           ))}
-        </div>
+        </ul>
       </div>
     </section>
   );

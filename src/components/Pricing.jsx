@@ -95,51 +95,53 @@ function PricingCard({ plan, index }) {
   };
 
   return (
-    <div
-      ref={ref}
-      className={`pricing-card ${plan.featured ? 'featured' : ''} fade-in ${isVisible ? 'visible' : ''}`}
-      style={{ transitionDelay: `${index * 100}ms` }}
-      aria-label={`${plan.tier} pricing plan`}
-    >
-      {plan.badge && (
-        <div className="pricing-badge" aria-label="Recommended plan">
-          {plan.badge}
+    <li style={{ listStyle: 'none' }}>
+      <div
+        ref={ref}
+        className={`pricing-card ${plan.featured ? 'featured' : ''} fade-in-scale ${isVisible ? 'visible' : ''}`}
+        style={{ transitionDelay: `${index * 100}ms` }}
+        aria-label={`${plan.tier} plan pricing details`}
+      >
+        {plan.featured && (
+          <div className="pricing-badge" aria-label="Recommended plan">
+            {plan.badge}
+          </div>
+        )}
+
+        <h3 className="pricing-tier">{plan.tier}</h3>
+
+        <div className="pricing-price" aria-label={`Price: $${plan.price} ${plan.period}`}>
+          <span className="pricing-currency">$</span>
+          <span className="pricing-amount">{plan.price}</span>
         </div>
-      )}
+        <div className="pricing-period">{plan.period}</div>
 
-      <h3 className="pricing-tier">{plan.tier}</h3>
+        <p className="pricing-desc">{plan.desc}</p>
 
-      <div className="pricing-price" aria-label={`Price: $${plan.price} ${plan.period}`}>
-        <span className="pricing-currency">$</span>
-        <span className="pricing-amount">{plan.price}</span>
+        <ul
+          className="pricing-features"
+          aria-label={`Features included in ${plan.tier} plan`}
+        >
+          {plan.features.map((feature) => (
+            <li key={feature.text} className="pricing-feature">
+              <CheckIcon included={feature.included} />
+              <span style={{ color: feature.included ? 'var(--color-text)' : 'var(--color-muted)', textDecoration: feature.included ? 'none' : 'line-through' }}>
+                {feature.text}
+              </span>
+            </li>
+          ))}
+        </ul>
+
+        <button
+          className={`pricing-cta ${plan.featured ? 'solid' : 'outline'}`}
+          onClick={handleCta}
+          aria-label={`${plan.cta} — ${plan.tier} plan`}
+        >
+          {plan.cta}
+          <span aria-hidden="true" style={{ marginLeft: '6px' }}>→</span>
+        </button>
       </div>
-      <div className="pricing-period">{plan.period}</div>
-
-      <p className="pricing-desc">{plan.desc}</p>
-
-      <ul
-        className="pricing-features"
-        aria-label={`Features included in ${plan.tier} plan`}
-      >
-        {plan.features.map((feature) => (
-          <li key={feature.text} className="pricing-feature">
-            <CheckIcon included={feature.included} />
-            <span style={{ color: feature.included ? 'var(--color-text)' : 'var(--color-muted)', opacity: feature.included ? 1 : 0.55 }}>
-              {feature.text}
-            </span>
-          </li>
-        ))}
-      </ul>
-
-      <button
-        className={`pricing-cta ${plan.featured ? 'solid' : 'outline'}`}
-        onClick={handleCta}
-        aria-label={`${plan.cta} — ${plan.tier} plan`}
-      >
-        {plan.cta}
-        <span aria-hidden="true" style={{ marginLeft: '6px' }}>→</span>
-      </button>
-    </div>
+    </li>
   );
 }
 
@@ -175,15 +177,15 @@ export default function Pricing() {
         </div>
 
         {/* Pricing cards */}
-        <div
+        <ul
           className="pricing-grid"
-          role="list"
           aria-label="Available pricing plans"
+          style={{ listStyle: 'none', padding: 0, margin: 0 }}
         >
           {PLANS.map((plan, i) => (
             <PricingCard key={plan.tier} plan={plan} index={i} />
           ))}
-        </div>
+        </ul>
 
         {/* Footer note */}
         <p

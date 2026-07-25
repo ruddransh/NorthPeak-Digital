@@ -103,7 +103,7 @@ export default function Hero() {
           </div>
 
           {/* ── Right column: dashboard visual ── */}
-          <div className="hero-visual" aria-hidden="true">
+          <div className="hero-visual">
             <div className="hero-dashboard">
               <img
                 src="/images/hero-dashboard3.webp"

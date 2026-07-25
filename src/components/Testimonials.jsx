@@ -56,36 +56,38 @@ function TestimonialCard({ testimonial, index }) {
   const { ref, isVisible } = useIntersectionObserver({ threshold: 0.1 });
 
   return (
-    <article
-      ref={ref}
-      className={`testimonial-card fade-in-scale ${isVisible ? 'visible' : ''}`}
-      style={{ transitionDelay: `${index * 100}ms` }}
-      aria-label={`Testimonial from ${testimonial.name}, ${testimonial.role} at ${testimonial.company}`}
-    >
-      <StarRating rating={testimonial.rating} />
+    <li style={{ listStyle: 'none' }}>
+      <article
+        ref={ref}
+        className={`testimonial-card fade-in-scale ${isVisible ? 'visible' : ''}`}
+        style={{ transitionDelay: `${index * 100}ms` }}
+        aria-label={`Testimonial from ${testimonial.name}, ${testimonial.role} at ${testimonial.company}`}
+      >
+        <StarRating rating={testimonial.rating} />
 
-      <blockquote className="testimonial-quote">
-        {testimonial.quote}
-      </blockquote>
+        <blockquote className="testimonial-quote">
+          {testimonial.quote}
+        </blockquote>
 
-      <footer className="testimonial-author">
-        <img
-          src={testimonial.avatar}
-          alt={`${testimonial.name}, ${testimonial.role} at ${testimonial.company}`}
-          className="testimonial-avatar"
-          loading="lazy"
-          decoding="async"
-          width="44"
-          height="44"
-        />
-        <div>
-          <div className="testimonial-name">{testimonial.name}</div>
-          <div className="testimonial-company">
-            {testimonial.role} · {testimonial.company}
+        <footer className="testimonial-author">
+          <img
+            src={testimonial.avatar}
+            alt={`${testimonial.name}, ${testimonial.role} at ${testimonial.company}`}
+            className="testimonial-avatar"
+            loading="lazy"
+            decoding="async"
+            width="44"
+            height="44"
+          />
+          <div>
+            <div className="testimonial-name">{testimonial.name}</div>
+            <div className="testimonial-company">
+              {testimonial.role} · {testimonial.company}
+            </div>
           </div>
-        </div>
-      </footer>
-    </article>
+        </footer>
+      </article>
+    </li>
   );
 }
 
@@ -121,15 +123,15 @@ export default function Testimonials() {
         </div>
 
         {/* Testimonial cards */}
-        <div
+        <ul
           className="testimonials-grid"
-          role="list"
           aria-label="Client testimonials"
+          style={{ listStyle: 'none', padding: 0, margin: 0 }}
         >
           {TESTIMONIALS.map((t, i) => (
             <TestimonialCard key={t.name} testimonial={t} index={i} />
           ))}
-        </div>
+        </ul>
 
         {/* Trust indicators */}
         <div

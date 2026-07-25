@@ -64,5 +64,37 @@ export function BackToTop() {
 
 /* ── Loading Screen ── */
 export function LoadingScreen() {
-  return null;
+  const [hidden, setHidden] = useState(false);
+  const [removed, setRemoved] = useState(false);
+
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      setHidden(true);
+    }, 900);
+
+    const removeTimer = setTimeout(() => {
+      setRemoved(true);
+    }, 1500);
+
+    return () => {
+      clearTimeout(timer);
+      clearTimeout(removeTimer);
+    };
+  }, []);
+
+  if (removed) return null;
+
+  return (
+    <div id="loading-screen" className={hidden ? 'hidden' : ''} aria-hidden="true">
+      <div className="loader-logo">
+        <svg width="28" height="28" viewBox="0 0 32 32" fill="none">
+          <path d="M16 2L2 28h28L16 2z" fill="#5C6E4A"/>
+          <path d="M16 8l8 16H8l8-16z" fill="#F2EDE4"/>
+          <path d="M16 14l4 8h-8l4-8z" fill="#B8912A"/>
+        </svg>
+        <span>NorthPeak</span>
+      </div>
+      <div className="loader-bar" />
+    </div>
+  );
 }

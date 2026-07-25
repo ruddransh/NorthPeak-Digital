@@ -102,28 +102,28 @@ export default function Footer() {
             </p>
 
             {/* Social links */}
-            <div className="footer-socials" role="list" aria-label="Social media links">
+            <ul className="footer-socials" aria-label="Social media links" style={{ listStyle: 'none', padding: 0 }}>
               {SOCIAL_LINKS.map((social) => (
-                <a
-                  key={social.label}
-                  href={social.href}
-                  className="footer-social-link"
-                  aria-label={`Visit our ${social.label} page`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  role="listitem"
-                >
-                  {social.icon}
-                </a>
+                <li key={social.label}>
+                  <a
+                    href={social.href}
+                    className="footer-social-link"
+                    aria-label={`Visit our ${social.label} page`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    {social.icon}
+                  </a>
+                </li>
               ))}
-            </div>
+            </ul>
           </div>
 
           {/* Link columns */}
           {Object.entries(FOOTER_LINKS).map(([category, links]) => (
             <div key={category} className="footer-col">
-              <h4>{category}</h4>
-              <ul className="footer-links" role="list">
+              <h3>{category}</h3>
+              <ul className="footer-links">
                 {links.map((link) => (
                   <li key={link.label}>
                     <a

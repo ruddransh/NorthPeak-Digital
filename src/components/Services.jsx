@@ -213,7 +213,7 @@ export default function Services() {
           <div className={`svc-info ${animating ? 'svc-info-fade' : ''}`}>
             <div className="svc-info-tags" aria-label="Technology tags">
               {current.tags.map(t => (
-                <span key={t} className="svc-tag" style={{ '--tag-color': current.color }}>{t}</span>
+                <span key={t} className="svc-tag" style={{ color: 'var(--color-text)' }}>{t}</span>
               ))}
             </div>
             <h3 className="svc-info-title">{current.title}</h3>

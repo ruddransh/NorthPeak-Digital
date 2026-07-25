@@ -88,6 +88,8 @@ body {
   background: rgba(92, 110, 74, 0.7);
 }
 
+
+
 /* ============================================================
    LOADING SCREEN
    ============================================================ */
@@ -101,7 +103,7 @@ body {
   justify-content: center;
   gap: 20px;
   z-index: 9999;
-  transition: opacity 0.6s ease, visibility 0.6s ease;
+  transition: opacity 0.5s ease, visibility 0.5s ease;
 }
 
 #loading-screen.hidden {
@@ -121,8 +123,8 @@ body {
 }
 
 .loader-bar {
-  width: 200px;
-  height: 2px;
+  width: 180px;
+  height: 3px;
   background: var(--color-border);
   border-radius: 100px;
   overflow: hidden;
@@ -135,7 +137,7 @@ body {
   inset: 0;
   background: linear-gradient(90deg, var(--color-primary), var(--color-secondary));
   border-radius: 100px;
-  animation: loading-progress 1.2s ease-in-out forwards;
+  animation: loading-progress 0.9s cubic-bezier(0.4, 0, 0.2, 1) forwards;
 }
 
 @keyframes loading-progress {
@@ -2118,6 +2120,7 @@ textarea.form-control {
   transform: translateY(-2px);
 }
 
+.footer-col h3,
 .footer-col h4 {
   font-size: 0.8rem;
   font-weight: 700;
@@ -2600,29 +2603,6 @@ textarea.form-control {
 
 
 /* ============================================================
-   TRUSTED LOGOS / PARTNER STRIP (optional enhancement)
-   ============================================================ */
-.logo-strip {
-  padding: 40px 0;
-  border-top: 1px solid var(--color-border);
-  border-bottom: 1px solid var(--color-border);
-  overflow: hidden;
-}
-
-.logo-strip-inner {
-  display: flex;
-  align-items: center;
-  gap: 48px;
-  animation: marquee 30s linear infinite;
-  width: max-content;
-}
-
-@keyframes marquee {
-  from { transform: translateX(0); }
-  to   { transform: translateX(-50%); }
-}
-
-/* ============================================================
    UTILITY — Gradient text
    ============================================================ */
 .gradient-text {
@@ -2630,15 +2610,4 @@ textarea.form-control {
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
-}
-
-/* ============================================================
-   Noise texture overlay for glassmorphism cards
-   ============================================================ */
-.glass-card {
-  background: rgba(234,227,216,0.75);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border: 1px solid rgba(92,110,74,0.14);
-  border-radius: var(--radius-lg);
 }

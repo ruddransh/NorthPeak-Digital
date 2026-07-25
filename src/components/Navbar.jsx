@@ -84,7 +84,7 @@ export default function Navbar() {
 
           {/* Desktop nav links */}
           <nav aria-label="Primary navigation">
-            <ul className="nav-links" role="list">
+            <ul className="nav-links">
               {NAV_LINKS.map((link) => (
                 <li key={link.href}>
                   <a

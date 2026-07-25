@@ -83,7 +83,7 @@ export default function TrustedBy() {
       />
 
       {/* Label */}
-      <div
+      <h2
         style={{
           textAlign:   'center',
           marginBottom:'28px',
@@ -95,7 +95,7 @@ export default function TrustedBy() {
         }}
       >
         Trusted by teams at
-      </div>
+      </h2>
 
       {/* Scrolling strip — doubled for seamless loop */}
       <div

@@ -117,8 +117,8 @@ export default function Contact() {
               no spam — just a genuine conversation.
             </p>
 
-            <div className="contact-details" role="list" aria-label="Contact information">
-              <div className="contact-detail" role="listitem">
+            <ul className="contact-details" aria-label="Contact information" style={{ listStyle: 'none', padding: 0, margin: 0 }}>
+              <li className="contact-detail">
                 <div className="contact-detail-icon" aria-hidden="true">
                   <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
                     <path d="M3 3h12a1 1 0 011 1v10a1 1 0 01-1 1H3a1 1 0 01-1-1V4a1 1 0 011-1z" stroke="currentColor" strokeWidth="1.5"/>
@@ -126,9 +126,9 @@ export default function Contact() {
                   </svg>
                 </div>
                 <span>hello@northpeakdigital.com</span>
-              </div>
+              </li>
 
-              <div className="contact-detail" role="listitem">
+              <li className="contact-detail">
                 <div className="contact-detail-icon" aria-hidden="true">
                   <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
                     <path d="M9 1C5.7 1 3 3.7 3 7c0 4.5 6 10 6 10s6-5.5 6-10c0-3.3-2.7-6-6-6z" stroke="currentColor" strokeWidth="1.5"/>
@@ -136,9 +136,9 @@ export default function Contact() {
                   </svg>
                 </div>
                 <span>Auckland, New Zealand (Remote Worldwide)</span>
-              </div>
+              </li>
 
-              <div className="contact-detail" role="listitem">
+              <li className="contact-detail">
                 <div className="contact-detail-icon" aria-hidden="true">
                   <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
                     <circle cx="9" cy="9" r="7" stroke="currentColor" strokeWidth="1.5"/>
@@ -146,8 +146,8 @@ export default function Contact() {
                   </svg>
                 </div>
                 <span>Response within 24 hours · Mon–Fri</span>
-              </div>
-            </div>
+              </li>
+            </ul>
 
             {/* Trust note */}
             <div
@@ -288,7 +288,7 @@ export default function Contact() {
                       onChange={handleChange}
                     >
                       {BUDGET_OPTIONS.map((opt) => (
-                        <option key={opt.value} value={opt.value}>{opt.label}</option>
+                        <option key={opt.value} value={opt.value} disabled={opt.value === ''}>{opt.label}</option>
                       ))}
                     </select>
                   </div>

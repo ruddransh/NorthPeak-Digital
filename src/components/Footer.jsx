@@ -16,7 +16,7 @@ const FOOTER_LINKS = {
     { label: 'E-Commerce', href: '#services' },
     { label: 'SEO & Growth', href: '#services' },
     { label: 'AI Automation', href: '#services' },
-  ],
+  ]
 };
 
 const SOCIAL_LINKS = [

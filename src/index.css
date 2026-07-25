@@ -2077,34 +2077,36 @@ textarea.form-control {
 
 .footer-grid {
   display: grid;
-  grid-template-columns: 1.5fr 1fr 1fr 1fr;
-  gap: 48px;
+  grid-template-columns: 1.4fr repeat(2, 1fr);
+  gap: 64px;
+  align-items: start;
   margin-bottom: 56px;
 }
 
 .footer-brand .nav-logo {
   margin-bottom: 16px;
+  font-size: 1.25rem;
 }
 
 .footer-brand p {
-  font-size: 0.85rem;
+  font-size: 0.95rem;
   color: var(--color-muted);
   line-height: 1.7;
-  max-width: 260px;
+  max-width: 320px;
   margin-bottom: 24px;
 }
 
 .footer-socials {
   display: flex;
-  gap: 10px;
+  gap: 12px;
 }
 
 .footer-social-link {
-  width: 36px;
-  height: 36px;
+  width: 42px;
+  height: 42px;
   background: rgba(92,110,74,0.08);
   border: 1px solid var(--color-border);
-  border-radius: 8px;
+  border-radius: 10px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -2122,23 +2124,24 @@ textarea.form-control {
 
 .footer-col h3,
 .footer-col h4 {
-  font-size: 0.8rem;
+  font-size: 0.95rem;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.1em;
   color: var(--color-text);
-  margin-bottom: 16px;
+  margin-bottom: 20px;
 }
 
 .footer-links {
   list-style: none;
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 14px;
 }
 
 .footer-links a {
-  font-size: 0.85rem;
+  font-size: 0.98rem;
+  font-weight: 500;
   color: var(--color-muted);
   text-decoration: none;
   transition: color var(--transition-fast);
@@ -2155,16 +2158,16 @@ textarea.form-control {
   padding-top: 28px;
   border-top: 1px solid var(--color-border);
   flex-wrap: wrap;
-  gap: 12px;
+  gap: 16px;
 }
 
 .footer-copyright {
-  font-size: 0.8rem;
+  font-size: 0.9rem;
   color: var(--color-muted);
 }
 
 .footer-attribution {
-  font-size: 0.8rem;
+  font-size: 0.9rem;
   color: var(--color-muted);
 }
 

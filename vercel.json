@@ -1,0 +1,5 @@
+{
+  "framework": "vite",
+  "buildCommand": "chmod +x node_modules/.bin/* 2>/dev/null || true; npx vite build",
+  "outputDirectory": "dist"
+}
